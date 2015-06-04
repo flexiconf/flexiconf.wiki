@@ -1,5 +1,3 @@
-# CLI Tools
-
 Flexiconf includes a CLI tool for inspecting and validating configurations and schemas. Common usages are listed below, but for all usage options, run `flexiconf -h`.
 
 
