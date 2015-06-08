@@ -89,7 +89,7 @@ This defines a directive named `foo/0` that may only be used once within it's co
 Multiple flags can be defined for a directive by specifying them in a comma-separated list. See below for a list of flags.  
 
 ```
-anotherConfigDirective [once, require];
+anotherConfigDirective [flag1, flag2];
 ```
 
 This defines a directive named `anotherConfigDirective/0` that must be used once within it's context.
@@ -98,7 +98,7 @@ This defines a directive named `anotherConfigDirective/0` that must be used once
 **Directive taking advantage of params, flags, and blocks:**
 
 ```
-directiveName param:String [once, require] {
+directiveName param:String [flag1, flag2] {
   childDirectiveA ...;
 }
 ```
@@ -116,8 +116,9 @@ This defines a directive named `directiveName/1*` that requires a block and must
 
 ### Allowed Flags
 
-- `once` - allow a directive to only be used once in a given context
-- `require` - requires a directive to be used at least once within the given context
+There is only one flag currently available:
+
+- `once` - allow a directive to only be used once in a given context]
 
 ### Built-in Documentation
 
