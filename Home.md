@@ -17,28 +17,42 @@ libraryDependencies += "se.blea.flexiconf" %% "flexiconf-core" % "0.0.1"
 ```scala
 import se.blea.flexiconf.Parser
 
-Parser.parseConfig("/path/to/config.conf", "/path/to/schema.conf") map { config =>
-  // Use \ to return the first directive named "serverName"
-  val serverName = config \ "serverName"
-  
-  // Use % to pluck arguments named "port" and "address" from the "listen" directive
-  val (port, address) = config \ "listen" % ("port", "address")
+val configPath = "/path/to/config.conf"
+val schemaPath = "/path/to/schema.conf"
 
-  // Use \\ to return all directives matching the name "user"
-  val allUsers = (config \\ "user") map { user =>
-  
-    // Use \ to return the first directives named "name", "email", and "homepage"
-    val (name, email, homepage) = user \ ("name", "email", "homepage")
+Parser.parseConfig(configPath, schemaPath) map { 
+  config =>
 
-    // Use ? to return the existence (true or false) of the "admin" directive for this user
-    val isAdmin = user ? "admin"
-  
-    // Use the Directive or ArgumentValue in place of Strings, Ints, Floats, Doubles, and Booleans
-    User(name, email, new URL(homepage), isAdmin)
-  }
+    // Use \ to return the first directive named "serverName"
+    val serverName = config \ "serverName"
+    
+    // Use % to pluck arguments named "port" and "address" 
+    // from the "listen" directive
+    val (port, address) = config \ "listen" % ("port", "address")
 
-  // Use | to allow default values if a Directive or ArgumentValue doesn't exist
-  new Config(serverName, address | "127.0.0.1", port | 8080, allUsers)
+    // Use \\ to return all directives matching the name "user"
+    val allUsers = (config \\ "user") map { 
+      user =>
+      
+        // Use \ to return the first directives named "name", 
+        // "email", and "homepage"
+        val (name, email, url) = user \ ("name", "email", "homepage")
+
+        // Use ? to return true if the "admin" directive exists 
+        // for this user
+        val isAdmin = user ? "admin"
+      
+        // Use Directives or ArgumentValues in place of Strings, 
+        // Ints, Floats, Doubles, and Booleans
+        User(name, email, new URL(url), isAdmin)
+    }
+
+    // Use | to allow default values if a Directive or 
+    // ArgumentValue doesn't exist
+    val actualAddress = address | "127.0.0.1"
+    val actualPort = port | 8080
+
+    new Config(serverName, actualAddress, actualPort, allUsers)
 }
 ```
 
