@@ -2,7 +2,7 @@ Flexiconf is designed to be used with JVM projects. While it is primarily writte
 
 ### Scala
 
-Scala versions 2.10.x and 2.11.x are currently supported.
+Only 2.10.x and 2.11.x are currently supported.
 
 **Installing with sbt**
 
@@ -45,8 +45,8 @@ Parser.parseConfig(configPath, schemaPath) map { config =>
     User(name, email, new URL(url), isAdmin)
   }
 
-  // Use | to allow default values if a Directive or 
-  // ArgumentValue doesn't exist
+  // Use | to allow default values if a Directive or ArgumentValue 
+  // may not exist
   val actualAddress = address | "127.0.0.1"
   val actualPort = port | 8080
 
