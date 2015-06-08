@@ -2,7 +2,7 @@ Flexiconf is designed to be used with JVM projects. While it is primarily writte
 
 ### Scala
 
-Only 2.10.x and 2.11.x are currently supported.
+Scala versions 2.10.x and 2.11.x are currently supported.
 
 **Installing with sbt**
 
