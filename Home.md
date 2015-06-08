@@ -21,6 +21,7 @@ val configPath = "/path/to/config.conf"
 val schemaPath = "/path/to/schema.conf"
 
 Parser.parseConfig(configPath, schemaPath) map { config =>
+
   // Use \ to return the first directive named "serverName"
   val serverName = config \ "serverName"
   
@@ -30,6 +31,7 @@ Parser.parseConfig(configPath, schemaPath) map { config =>
 
   // Use \\ to return all directives matching the name "user"
   val allUsers = (config \\ "user") map { user =>
+
     // Use \ to return the first directives named "name", 
     // "email", and "homepage"
     val (name, email, url) = user \ ("name", "email", "homepage")
