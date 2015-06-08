@@ -29,9 +29,12 @@ Parser.parseConfig("/path/to/config.conf", "/path/to/schema.conf") map { config 
   
     // Use \ to return the first directives named "name", "email", and "homepage"
     val (name, email, homepage) = user \ ("name", "email", "homepage")
+
+    // Use ? to return the existence (true or false) of the "admin" directive for this user
+    val isAdmin = user ? "admin"
   
     // Use the Directive or ArgumentValue in place of Strings, Ints, Floats, Doubles, and Booleans
-    User(name, email, new URL(homepage))
+    User(name, email, new URL(homepage), isAdmin)
   }
 
   // Use | to allow default values if a Directive or ArgumentValue doesn't exist
