@@ -9,7 +9,7 @@ Only 2.10.x and 2.11.x are currently supported.
 Add the following to your project's `build.sbt`:
 
 ```scala
-libraryDependencies += "se.blea.flexiconf" %% "flexiconf-core" % "0.0.1"
+libraryDependencies += "se.blea.flexiconf" %% "flexiconf-core" % "0.1.0"
 ```
 
 **Basic usage**
@@ -64,7 +64,7 @@ Add the following to your project's `pom.xml`:
 <dependency>
   <groupId>se.blea.flexiconf</groupId>
   <artifactId>flexiconf-core_2.11</artifactId>
-  <version>0.0.1</version>
+  <version>0.1.0</version>
 </dependency
 ```
 
