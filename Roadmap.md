@@ -2,4 +2,4 @@
 
 - Config editing/serialization
 - Allow splats in includes to support including multiple files
-- Add/configure scalastyle
+- [Add/configure scalastyle](https://github.com/flexiconf/flexiconf/pull/28)
